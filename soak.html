@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechHire</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --white:#ffffff; --off:#fafafa; --g50:#f5f5f5; --g100:#ebebeb;
+  --g200:#d6d6d6; --g400:#999; --g600:#555; --black:#0f0f0f;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Geist',sans-serif;background:var(--white);color:var(--black);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;height:56px;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--g100);display:flex;align-items:center;padding:0 32px;gap:24px}
+.logo{font-family:'Instrument Serif',serif;font-size:20px;color:var(--black);text-decoration:none;flex-shrink:0}
+.nsearch{flex:1;max-width:380px;position:relative}
+.nsearch input{width:100%;height:34px;background:var(--g50);border:1px solid var(--g100);border-radius:7px;padding:0 12px 0 34px;font-size:13px;font-family:'Geist',sans-serif;color:var(--black);outline:none;transition:border-color .15s}
+.nsearch input:focus{border-color:var(--g400);background:var(--white)}
+.nsearch input::placeholder{color:var(--g400)}
+.nsi{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--g400);font-size:15px;pointer-events:none}
+.nlinks{display:flex;gap:2px;margin-left:auto}
+.nlink{height:34px;padding:0 13px;border-radius:6px;color:var(--g600);font-size:13px;background:none;border:none;cursor:pointer;display:flex;align-items:center;transition:all .15s;font-family:'Geist',sans-serif}
+.nlink:hover{background:var(--g50);color:var(--black)}
+.nbtn{height:34px;padding:0 16px;background:var(--black);color:var(--white);border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;font-family:'Geist',sans-serif;transition:opacity .15s}
+.nbtn:hover{opacity:.8}
+
+/* HERO */
+.hero{padding:80px 32px 68px;max-width:680px;margin:0 auto;text-align:center}
+.heyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--g400);letter-spacing:.04em;margin-bottom:22px}
+.ldot{width:6px;height:6px;border-radius:50%;background:var(--black);animation:lp 2s ease infinite}
+@keyframes lp{0%,100%{opacity:1}50%{opacity:.2}}
+h1{font-family:'Instrument Serif',serif;font-size:clamp(36px,5.5vw,60px);font-weight:400;letter-spacing:-1.5px;line-height:1.06;margin-bottom:18px}
+h1 em{font-style:italic;color:var(--g400)}
+.hsub{font-size:15px;color:var(--g600);font-weight:300;line-height:1.7;max-width:460px;margin:0 auto 38px}
+
+.hsearch{display:flex;align-items:center;background:var(--white);border:1px solid var(--g200);border-radius:12px;padding:5px 5px 5px 16px;box-shadow:0 1px 8px rgba(0,0,0,.05);max-width:540px;margin:0 auto;transition:box-shadow .2s,border-color .2s}
+.hsearch:focus-within{box-shadow:0 2px 16px rgba(0,0,0,.09);border-color:var(--g400)}
+.hsearch input{flex:1;border:none;outline:none;font-size:14px;font-family:'Geist',sans-serif;color:var(--black);background:none}
+.hsearch input::placeholder{color:var(--g400)}
+.hsdiv{width:1px;height:18px;background:var(--g200);margin:0 4px}
+.hsearch select{border:none;outline:none;background:none;font-size:13px;color:var(--g600);font-family:'Geist',sans-serif;padding:0 8px;cursor:pointer}
+.hsbtn{background:var(--black);color:var(--white);border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:500;font-family:'Geist',sans-serif;cursor:pointer;transition:opacity .15s}
+.hsbtn:hover{opacity:.8}
+
+.pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.pill{border:1px solid var(--g200);background:var(--white);color:var(--g600);padding:5px 13px;border-radius:100px;font-size:12px;cursor:pointer;transition:all .15s}
+.pill:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+
+/* STATS */
+.stats{border-top:1px solid var(--g100);border-bottom:1px solid var(--g100);background:var(--off);display:flex;justify-content:center}
+.stat{padding:22px 36px;text-align:center;border-right:1px solid var(--g100)}
+.stat:last-child{border-right:none}
+.statn{font-family:'Instrument Serif',serif;font-size:24px;letter-spacing:-.5px}
+.statl{font-size:12px;color:var(--g400);margin-top:2px}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:210px 1fr;max-width:1080px;margin:0 auto;padding:40px 32px;gap:52px}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:30px}
+.sai{background:var(--black);border-radius:12px;padding:22px}
+.sailabel{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:10px}
+.sai h3{font-family:'Instrument Serif',serif;font-size:17px;font-weight:400;color:var(--white);line-height:1.3;margin-bottom:8px}
+.sai p{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6;margin-bottom:14px}
+.btnw{width:100%;background:var(--white);color:var(--black);border:none;border-radius:6px;padding:8px;font-size:12px;font-weight:600;font-family:'Geist',sans-serif;cursor:pointer;transition:opacity .15s}
+.btnw:hover{opacity:.85}
+.fgtitle{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g400);margin-bottom:8px}
+.fi{display:flex;justify-content:space-between;align-items:center;padding:7px 0;cursor:pointer;font-size:13px;color:var(--g600);transition:color .15s;user-select:none;border-bottom:1px solid var(--g50)}
+.fi:last-child{border-bottom:none}
+.fi:hover{color:var(--black)}
+.fi.on{color:var(--black);font-weight:500}
+.fi.on .fc{background:var(--black);color:var(--white)}
+.fc{font-size:10px;color:var(--g400);background:var(--g100);padding:2px 7px;border-radius:100px;transition:all .15s}
+
+/* LISTINGS */
+.lb{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--g100)}
+.lbtitle{font-family:'Instrument Serif',serif;font-size:20px;font-weight:400;letter-spacing:-.3px}
+.lbsub{font-size:12px;color:var(--g400);margin-top:1px}
+.sortsel{background:var(--g50);border:1px solid var(--g100);color:var(--g600);padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Geist',sans-serif;outline:none}
+
+/* JOB CARD */
+.jcard{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;padding:20px 0;border-bottom:1px solid var(--g100);cursor:pointer}
+.jcard:hover .jt{text-decoration:underline}
+.jlogo{width:44px;height:44px;border-radius:9px;border:1px solid var(--g100);background:var(--g50);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.jbody{min-width:0}
+.jmeta{display:flex;align-items:center;gap:5px;margin-bottom:2px}
+.jco{font-size:12px;color:var(--g400)}
+.jsep{color:var(--g200)}
+.jage{font-size:12px;color:var(--g400)}
+.jfeat{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--g400)}
+.jt{font-size:15px;font-weight:500;color:var(--black);margin-bottom:7px;line-height:1.3}
+.jchips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.jchip{font-size:11px;color:var(--g600);background:var(--g50);border:1px solid var(--g100);padding:3px 8px;border-radius:5px}
+.jtags{display:flex;gap:5px;flex-wrap:wrap}
+.jtag{font-size:11px;color:var(--g600);padding:2px 7px;border-radius:4px;background:var(--g50);border:1px solid transparent;transition:border-color .1s}
+.jtag:hover{border-color:var(--g200)}
+.jright{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;padding-top:1px}
+.jsal{font-size:13px;font-weight:500;white-space:nowrap}
+.jmatch{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--g400)}
+.jmbar{width:44px;height:2px;background:var(--g100);border-radius:1px}
+.jmfill{height:100%;background:var(--black);border-radius:1px}
+.jacts{display:flex;gap:5px}
+.bsave{width:30px;height:30px;border:1px solid var(--g200);background:var(--white);color:var(--g400);border-radius:6px;cursor:pointer;font-size:14px;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.bsave:hover{border-color:var(--black);color:var(--black)}
+.bapply{height:30px;padding:0 14px;background:var(--black);color:var(--white);border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:500;font-family:'Geist',sans-serif;transition:opacity .15s}
+.bapply:hover{opacity:.75}
+
+/* HOW */
+.how{background:var(--off);border-top:1px solid var(--g100);padding:80px 32px;text-align:center}
+.howlabel{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g400);margin-bottom:12px}
+.how h2{font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,42px);font-weight:400;letter-spacing:-1px;margin-bottom:48px}
+.howgrid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--g200);border-radius:12px;overflow:hidden;max-width:860px;margin:0 auto;background:var(--g200);gap:1px}
+.hs{background:var(--white);padding:28px 20px;text-align:left;transition:background .2s}
+.hs:hover{background:var(--black)}
+.hs:hover .hsn,.hs:hover .hst{color:var(--white)}
+.hs:hover .hsd{color:rgba(255,255,255,.45)}
+.hsn{font-family:'Instrument Serif',serif;font-size:32px;color:var(--g200);line-height:1;margin-bottom:18px;transition:color .2s}
+.hsi{font-size:20px;margin-bottom:8px}
+.hst{font-size:13px;font-weight:600;color:var(--black);margin-bottom:6px;transition:color .2s}
+.hsd{font-size:12px;color:var(--g400);line-height:1.6;transition:color .2s}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--white);border-radius:16px;width:500px;max-width:95vw;max-height:88vh;overflow-y:auto;padding:30px;transform:translateY(14px);transition:transform .25s;box-shadow:0 24px 80px rgba(0,0,0,.18)}
+.overlay.open .modal{transform:none}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+.mkicker{font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.mtitle{font-family:'Instrument Serif',serif;font-size:21px;font-weight:400;letter-spacing:-.3px}
+.mco{font-size:13px;color:var(--g400);margin-top:1px}
+.bclose{background:var(--g50);border:1px solid var(--g100);width:30px;height:30px;border-radius:6px;cursor:pointer;font-size:17px;color:var(--g400);display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.bclose:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+.msteps{display:flex;gap:5px;margin-bottom:26px}
+.ms{flex:1;height:2px;background:var(--g100);border-radius:1px;transition:background .3s}
+.ms.done{background:var(--g400)}
+.ms.active{background:var(--black)}
+.fgroup{margin-bottom:14px}
+.fgroup label{display:block;font-size:12px;font-weight:500;color:var(--g600);margin-bottom:4px}
+.finput,.fsel,.fta{width:100%;background:var(--g50);border:1px solid var(--g100);border-radius:7px;padding:8px 11px;font-size:13px;font-family:'Geist',sans-serif;color:var(--black);outline:none;transition:border-color .15s}
+.finput:focus,.fsel:focus,.fta:focus{border-color:var(--black);background:var(--white)}
+.finput::placeholder{color:var(--g400)}
+.fta{resize:vertical;line-height:1.6}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.uploadz{border:1px dashed var(--g200);border-radius:9px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--g50);transition:all .2s;margin-bottom:18px}
+.uploadz:hover{border-color:var(--black);background:var(--white)}
+.uzi{font-size:22px;margin-bottom:6px}
+.uzt{font-size:13px;color:var(--g400)}
+.uzt strong{color:var(--black)}
+.aihint{display:flex;align-items:center;gap:10px;background:var(--g50);border:1px solid var(--g100);border-radius:8px;padding:11px 12px;margin-bottom:18px}
+.aht{flex:1;font-size:13px;color:var(--g600)}
+.aht strong{color:var(--black)}
+.baf{background:var(--black);color:var(--white);border:none;padding:7px 13px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:500;font-family:'Geist',sans-serif;white-space:nowrap;transition:opacity .15s}
+.baf:hover{opacity:.75}
+.macts{display:flex;gap:8px;margin-top:4px}
+.bback{flex:1;background:none;border:1px solid var(--g200);color:var(--g600);padding:9px;border-radius:7px;font-size:13px;font-family:'Geist',sans-serif;cursor:pointer;transition:all .15s}
+.bback:hover{border-color:var(--black);color:var(--black)}
+.bnext{flex:2;background:var(--black);color:var(--white);border:none;padding:9px;border-radius:7px;font-size:13px;font-weight:500;font-family:'Geist',sans-serif;cursor:pointer;transition:opacity .15s}
+.bnext:hover{opacity:.75}
+.rrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--g100);font-size:13px}
+.rrow:last-child{border:none}
+.rk{color:var(--g400)}
+.rv{font-weight:500}
+.success{text-align:center;padding:12px 0}
+.sicon{width:56px;height:56px;border-radius:50%;background:var(--black);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--white);animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.success h3{font-family:'Instrument Serif',serif;font-size:22px;font-weight:400;letter-spacing:-.3px;margin-bottom:8px}
+.success p{font-size:14px;color:var(--g400);line-height:1.6}
+
+.toast{position:fixed;bottom:22px;right:22px;z-index:9999;background:var(--black);color:var(--white);padding:11px 16px;border-radius:9px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.2);transform:translateY(10px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.toast.show{transform:none;opacity:1}
+
+footer{border-top:1px solid var(--g100);padding:28px 32px;text-align:center;font-size:12px;color:var(--g400)}
+
+@media(max-width:768px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  nav{padding:0 16px}
+  .nlinks{display:none}
+  .howgrid{grid-template-columns:1fr 1fr}
+  .jright{display:none}
+  .jcard{grid-template-columns:40px 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">TechHire</a>
+  <div class="nsearch">
+    <span class="nsi">⌕</span>
+    <input type="text" placeholder="Search jobs…" oninput="ls(this.value)">
+  </div>
+  <div class="nlinks">
+    <button class="nlink" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How it works</button>
+    <button class="nlink">Companies</button>
+    <button class="nbtn" onclick="openApply(null)">Post a job</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="heyebrow"><div class="ldot"></div> 18,400+ live tech roles</div>
+  <h1>Find work you're<br><em>actually excited about</em></h1>
+  <p class="hsub">Upload once. AI matches you to roles that fit. Apply to any job in under a minute — no re-filling forms, ever.</p>
+
+  <div class="hsearch">
+    <input type="text" id="heroSearch" placeholder="Role, skill, or company…" oninput="ls(this.value)">
+    <div class="hsdiv"></div>
+    <select><option>Anywhere</option><option>Remote</option><option>San Francisco</option><option>New York</option><option>London</option><option>Berlin</option><option>Manila</option></select>
+    <button class="hsbtn" onclick="ls(document.getElementById('heroSearch').value)">Search</button>
+  </div>
+
+  <div class="pills">
+    <span class="pill" onclick="qs('React')">React</span>
+    <span class="pill" onclick="qs('Python')">Python</span>
+    <span class="pill" onclick="qs('AI/ML')">AI / ML</span>
+    <span class="pill" onclick="qs('DevOps')">DevOps</span>
+    <span class="pill" onclick="qs('Golang')">Golang</span>
+    <span class="pill" onclick="qs('Remote')">Remote</span>
+    <span class="pill" onclick="qs('Blockchain')">Blockchain</span>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="statn">18k+</div><div class="statl">Active jobs</div></div>
+  <div class="stat"><div class="statn">2,100</div><div class="statl">Companies</div></div>
+  <div class="stat"><div class="statn">94%</div><div class="statl">Match accuracy</div></div>
+  <div class="stat"><div class="statn">&lt;60s</div><div class="statl">To apply</div></div>
+  <div class="stat"><div class="statn">4.2d</div><div class="statl">Avg. response</div></div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sai">
+      <div class="sailabel">AI Matching</div>
+      <h3>Let AI find your perfect role</h3>
+      <p>Upload your resume once. Get a match score for every job, personalised to your skills.</p>
+      <button class="btnw" onclick="openApply(null)">Enable AI Match</button>
+    </div>
+    <div>
+      <div class="fgtitle">Job Type</div>
+      <div class="fi on" onclick="this.classList.toggle('on')">Full-time <span class="fc">9,200</span></div>
+      <div class="fi" onclick="this.classList.toggle('on')">Remote <span class="fc">5,800</span></div>
+      <div class="fi" onclick="this.classList.toggle('on')">Contract <span class="fc">2,100</span></div>
+      <div class="fi" onclick="this.classList.toggle('on')">Part-time <span class="fc">890</span></div>
+      <div class="fi" onclick="this.classList.toggle('on')">Internship <span class="fc">410</span></div>
+    </div>
+    <div>
+      <div class="fgtitle">Experience</div>
+      <div class="fi" onclick="this.classList.toggle('on')">Junior 0–2 yrs <span class="fc">3,400</span></div>
+      <div class="fi on" onclick="this.classList.toggle('on')">Mid 2–5 yrs <span class="fc">6,100</span></div>
+      <div class="fi" onclick="this.classList.toggle('on')">Senior 5+ yrs <span class="fc">4,900</span></div>
+      <div class="fi" onclick="this.classList.toggle('on')">Lead / Staff <span class="fc">2,000</span></div>
+    </div>
+    <div>
+      <div class="fgtitle">Salary</div>
+      <div class="fi" onclick="this.classList.toggle('on')">$60k – $90k <span class="fc">2,100</span></div>
+      <div class="fi" onclick="this.classList.toggle('on')">$90k – $130k <span class="fc">5,200</span></div>
+      <div class="fi on" onclick="this.classList.toggle('on')">$130k – $180k <span class="fc">4,100</span></div>
+      <div class="fi" onclick="this.classList.toggle('on')">$180k+ <span class="fc">2,600</span></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="lb">
+      <div>
+        <div class="lbtitle">Jobs for you</div>
+        <div class="lbsub" id="lcount">Showing 6 roles</div>
+      </div>
+      <select class="sortsel">
+        <option>Best match</option><option>Most recent</option><option>Highest salary</option>
+      </select>
+    </div>
+    <div id="jobList"></div>
+  </main>
+</div>
+
+<section class="how" id="how">
+  <div class="howlabel">Process</div>
+  <h2>Hired in four steps</h2>
+  <div class="howgrid">
+    <div class="hs"><div class="hsn">01</div><div class="hsi">📄</div><div class="hst">Upload your profile</div><div class="hsd">Resume parsed automatically. Skills and experience extracted in seconds.</div></div>
+    <div class="hs"><div class="hsn">02</div><div class="hsi">⚡</div><div class="hst">AI finds matches</div><div class="hsd">Every job scored against your profile. See your fit before you even click.</div></div>
+    <div class="hs"><div class="hsn">03</div><div class="hsi">✍️</div><div class="hst">Apply in one click</div><div class="hsd">Forms auto-filled. Cover letter generated. Ten applications in two minutes.</div></div>
+    <div class="hs"><div class="hsn">04</div><div class="hsi">🎯</div><div class="hst">Track and get hired</div><div class="hsd">All applications in one place. Notified the moment a company responds.</div></div>
+  </div>
+</section>
+
+<footer>© 2026 TechHire · Built for the tech community</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="mhead">
+      <div>
+        <div class="mkicker">Applying to</div>
+        <div class="mtitle" id="mTitle">Role</div>
+        <div class="mco" id="mCo">Company</div>
+      </div>
+      <button class="bclose" onclick="closeModal()">×</button>
+    </div>
+    <div class="msteps">
+      <div class="ms active" id="ms1"></div>
+      <div class="ms" id="ms2"></div>
+      <div class="ms" id="ms3"></div>
+    </div>
+
+    <div id="s1">
+      <div class="aihint">
+        <div style="font-size:18px">🤖</div>
+        <div class="aht"><strong>Auto-fill available</strong> — populate the form from your profile instantly.</div>
+        <button class="baf" onclick="autoFill()">Auto-fill</button>
+      </div>
+      <div class="uploadz" onclick="document.getElementById('fInput').click()">
+        <div class="uzi">📎</div>
+        <div class="uzt">Drop your resume or <strong>browse files</strong><br><span style="font-size:11px">PDF, DOC, DOCX · max 5 MB</span></div>
+      </div>
+      <input type="file" id="fInput" style="display:none" onchange="handleFile(this)">
+      <div class="frow2">
+        <div class="fgroup"><label>First name</label><input class="finput" id="fn" placeholder="Alex"></div>
+        <div class="fgroup"><label>Last name</label><input class="finput" id="ln" placeholder="Reyes"></div>
+      </div>
+      <div class="fgroup"><label>Email</label><input class="finput" id="em" type="email" placeholder="alex@email.com"></div>
+      <div class="fgroup"><label>LinkedIn</label><input class="finput" id="li" placeholder="linkedin.com/in/alex"></div>
+      <div class="fgroup"><label>GitHub / Portfolio</label><input class="finput" id="gh" placeholder="github.com/alex"></div>
+      <button class="bnext" style="flex:unset;width:100%" onclick="toStep(2)">Continue →</button>
+    </div>
+
+    <div id="s2" style="display:none">
+      <div class="fgroup"><label>Years of experience</label>
+        <select class="fsel" id="exp"><option>0–2 years</option><option>2–5 years</option><option selected>5–8 years</option><option>8+ years</option></select>
+      </div>
+      <div class="fgroup"><label>Expected salary</label><input class="finput" id="sal" placeholder="$150,000 – $175,000"></div>
+      <div class="fgroup"><label>Availability</label>
+        <select class="fsel" id="av"><option>Immediately</option><option selected>2 weeks notice</option><option>1 month notice</option></select>
+      </div>
+      <div class="fgroup"><label>Cover letter <span style="color:var(--g400);font-weight:400">(AI-generated, editable)</span></label>
+        <textarea class="fta" id="cl" rows="5">I'm genuinely excited about this opportunity. With 5+ years building high-performance frontend applications in React and TypeScript, I'm confident I can contribute meaningfully from day one. I love shipping fast, accessible UIs and collaborating closely with design and product teams.</textarea>
+      </div>
+      <div class="macts">
+        <button class="bback" onclick="toStep(1)">← Back</button>
+        <button class="bnext" onclick="toStep(3)">Review →</button>
+      </div>
+    </div>
+
+    <div id="s3" style="display:none">
+      <div id="rRows" style="margin-bottom:18px"></div>
+      <div style="background:var(--g50);border:1px solid var(--g100);border-radius:7px;padding:11px;font-size:12px;color:var(--g400);margin-bottom:14px;line-height:1.6">
+        We'll track your application and notify you of any updates within 24–48 hours.
+      </div>
+      <div class="macts">
+        <button class="bback" onclick="toStep(2)">← Edit</button>
+        <button class="bnext" onclick="submitApp()">Submit application</button>
+      </div>
+    </div>
+
+    <div id="sDone" style="display:none">
+      <div class="success">
+        <div class="sicon">✓</div>
+        <h3>Application sent</h3>
+        <p>Your application to <strong id="sCo"></strong> is on its way.<br>We'll let you know the moment they respond.</p>
+        <button class="bnext" style="flex:unset;width:auto;padding:9px 28px;margin-top:22px;display:inline-block" onclick="closeModal()">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const JOBS=[
+  {id:1,feat:true, icon:'💳',title:'Senior Frontend Engineer',     co:'Stripe',      loc:'Remote · SF',   type:'Full-time',sal:'$155k–$195k',age:'2h', tags:['React','TypeScript','GraphQL','CSS-in-JS'],match:97},
+  {id:2,feat:false,icon:'🔍',title:'Staff ML Engineer',            co:'Algolia',     loc:'Remote',        type:'Full-time',sal:'$175k–$220k',age:'5h', tags:['Python','PyTorch','NLP','Distributed'],   match:91},
+  {id:3,feat:false,icon:'🌊',title:'Senior Backend Engineer',      co:'Figma',       loc:'San Francisco', type:'Full-time',sal:'$150k–$180k',age:'1d', tags:['Golang','Rust','gRPC','PostgreSQL'],      match:86},
+  {id:4,feat:true, icon:'🤖',title:'AI/ML Research Engineer',      co:'Hugging Face',loc:'Remote · Paris',type:'Full-time',sal:'$140k–$190k',age:'3h', tags:['Python','Transformers','CUDA','LLMs'],    match:89},
+  {id:5,feat:false,icon:'☁️',title:'Platform / DevOps Engineer',   co:'Vercel',      loc:'Remote',        type:'Full-time',sal:'$130k–$165k',age:'2d', tags:['Kubernetes','Terraform','AWS','CI/CD'],   match:78},
+  {id:6,feat:false,icon:'🎨',title:'Product Designer — UI Systems',co:'Linear',      loc:'Remote · NY',   type:'Full-time',sal:'$120k–$155k',age:'4h', tags:['Figma','Design Systems','React','Motion'], match:73},
+];
+let cur=null;
+
+function renderJobs(list){
+  const el=document.getElementById('jobList');
+  if(!list.length){el.innerHTML='<div style="padding:48px 0;text-align:center;color:var(--g400)">No matching jobs found.</div>';return;}
+  el.innerHTML=list.map(j=>`
+    <div class="jcard" onclick="openApply(${j.id})">
+      <div class="jlogo">${j.icon}</div>
+      <div class="jbody">
+        <div class="jmeta">
+          <span class="jco">${j.co}</span><span class="jsep">·</span>
+          <span class="jage">${j.age}</span>
+          ${j.feat?'<span class="jfeat">Featured</span>':''}
+        </div>
+        <div class="jt">${j.title}</div>
+        <div class="jchips"><span class="jchip">${j.type}</span><span class="jchip">${j.loc}</span></div>
+        <div class="jtags">${j.tags.map(t=>`<span class="jtag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="jright">
+        <div class="jsal">${j.sal}</div>
+        <div class="jmatch"><div class="jmbar"><div class="jmfill" style="width:${j.match}%"></div></div>${j.match}% match</div>
+        <div class="jacts" onclick="event.stopPropagation()">
+          <button class="bsave" onclick="saveJ(${j.id},this)">♡</button>
+          <button class="bapply" onclick="openApply(${j.id})">Apply</button>
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('lcount').textContent=`Showing ${list.length} role${list.length!==1?'s':''}`;
+}
+
+function ls(q){
+  if(!q.trim()){renderJobs(JOBS);return;}
+  q=q.toLowerCase();
+  renderJobs(JOBS.filter(j=>j.title.toLowerCase().includes(q)||j.co.toLowerCase().includes(q)||j.tags.some(t=>t.toLowerCase().includes(q))));
+}
+function qs(t){document.getElementById('heroSearch').value=t;ls(t);}
+function saveJ(id,btn){btn.textContent='♥';btn.style.color='var(--black)';btn.style.borderColor='var(--black)';toast('Saved to your list');}
+
+function openApply(id){
+  cur=id?JOBS.find(j=>j.id===id):{title:'Enable AI Matching',co:'TechHire',id:0};
+  document.getElementById('mTitle').textContent=cur.title;
+  document.getElementById('mCo').textContent=cur.co;
+  document.getElementById('sCo').textContent=cur.co;
+  resetModal();
+  document.getElementById('overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open');}
+
+function resetModal(){
+  ['s1','s2','s3','sDone'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('s1').style.display='block';
+  setSteps(1);
+}
+function setSteps(n){
+  [1,2,3].forEach(i=>{
+    const el=document.getElementById('ms'+i);
+    el.className='ms'+(i<n?' done':i===n?' active':'');
+  });
+}
+function toStep(n){
+  ['s1','s2','s3'].forEach((id,i)=>document.getElementById(id).style.display=i+1===n?'block':'none');
+  setSteps(n);
+  if(n===3)buildReview();
+}
+function buildReview(){
+  const rows=[
+    ['Name',(gv('fn')||'Alex')+' '+(gv('ln')||'Reyes')],
+    ['Email',gv('em')||'alex@email.com'],
+    ['LinkedIn',gv('li')||'—'],
+    ['Experience',gv('exp')],
+    ['Salary',gv('sal')||'—'],
+    ['Availability',gv('av')],
+  ];
+  document.getElementById('rRows').innerHTML=rows.map(([k,v])=>
+    `<div class="rrow"><span class="rk">${k}</span><span class="rv">${v}</span></div>`).join('');
+}
+function gv(id){const el=document.getElementById(id);return el?el.value:'';}
+function submitApp(){
+  ['s1','s2','s3'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('sDone').style.display='block';
+  setSteps(4);
+  toast('Application submitted to '+cur.co);
+}
+function autoFill(){
+  document.getElementById('fn').value='Alex';
+  document.getElementById('ln').value='Reyes';
+  document.getElementById('em').value='alex.reyes@gmail.com';
+  document.getElementById('li').value='linkedin.com/in/alexreyes';
+  document.getElementById('gh').value='github.com/alexreyes';
+  toast('Form auto-filled from your profile');
+}
+function handleFile(input){
+  if(input.files[0]){toast('Resume uploaded · '+input.files[0].name);setTimeout(autoFill,800);}
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+renderJobs(JOBS);
+</script>
+</body>
+</html>
